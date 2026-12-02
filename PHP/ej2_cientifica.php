@@ -1,27 +1,23 @@
 <?php
 require_once __DIR__ . '/includes/calculadora.php';
 
-if (isset($_POST['num1']) && isset($_POST['num2'])) 
-    {
-    $num1 = $_POST['num1'];
-    $num2 = $_POST['num2'];
-
+function procesarCalculadoraCientifica($n1, $n2) 
+{
     try {
-        $calc = new CalculadoraCientifica($num1, $num2);
-        echo "Suma: " . $calc->sumar() . "<br>";
-        echo "Resta: " . $calc->restar() . "<br>";
-        echo "Multiplicación: " . $calc->multiplicar() . "<br>";
-        echo "División: " . $calc->dividir() . "<br>";
-        echo "Potencia (n1^n2): " . $calc->potencia() . "<br>";
-        echo "Raíz cuadrada de n1: " . $calc->raiz() . "<br>";
-        } 
-    catch (Exception $excepcion) 
+        $calc = new CalculadoraCientifica($n1, $n2);
+        return [
+            'exito' => true,
+            'suma' => $calc->sumar(),
+            'resta' => $calc->restar(),
+            'mult' => $calc->multiplicar(),
+            'div' => $calc->dividir(),
+            'pot' => $calc->potencia(),
+            'raiz' => $calc->raiz()
+        ];
+    }
+    catch (Exception $e) 
         {
-        echo "Error: " . $excepcion->getMessage();
-        }
-    } 
-    else 
-        {
-        echo "Faltan datos.";
-        }
+        return ['exito' => false, 'error' => $e->getMessage()];
+    }
+}
 ?>

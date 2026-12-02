@@ -1,8 +1,65 @@
 <?php
 session_start();
-if (!isset($_SESSION["usuario"])) {
-    header("Location: mayoria_edad.php");
+require_once __DIR__ . '/../PHP/includes/logger.php';
+
+// LO ENVIAMOS AL LOGIN SI NO TIENE SESION INICIADA
+if (!isset($_SESSION['usuario'])) 
+    {
+    header('Location: ../pags/login.php');
     exit();
+}
+
+$mensaje = "";
+$tipo = "";
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') 
+    {
+    $actual = trim($_POST['actual']);
+    $nueva = trim($_POST['nueva']);
+    
+    $rutaUsuarios = __DIR__ . '/../usuarios.txt';
+    $usuarios = file($rutaUsuarios, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    
+    $nuevasLineas = [];
+    $cambioExitoso = false;
+    $passActualCorrecta = false;
+
+    foreach ($usuarios as $linea) 
+        {
+        list($userFile, $passFile) = explode(':', $linea);
+        
+        // SI TIENE SESION INICIADA, SOLO PUEDE CAMBIAR SU CONTRASEÑA
+        if ($userFile === $_SESSION['usuario']) 
+            {
+            if ($passFile === $actual) 
+                {
+                $passActualCorrecta = true;
+                // ALMACENAMOS LA NUEVA CONTRASEÑA
+                $nuevasLineas[] = $userFile . ':' . $nueva;
+                $cambioExitoso = true;
+            } 
+            else {
+                $nuevasLineas[] = $linea; // DEJAMOS LA LINEA IGUAL
+            }
+        } 
+        else {
+            $nuevasLineas[] = $linea; // GUARDAMOS LOS DEMAS USUAIRIOS IGUAL
+        }
+    }
+
+    if ($cambioExitoso) 
+        {
+        // NUEVO ARCHIVO CON LA CONTRASEÑA ACTUALIZADA
+        file_put_contents($rutaUsuarios, implode(PHP_EOL, $nuevasLineas) . PHP_EOL);
+        $mensaje = "Contraseña actualizada correctamente.";
+        $tipo = "success";
+        registrar_log_txt("Cambio de contraseña exitoso", $_SESSION['usuario']);
+    } 
+    elseif (!$passActualCorrecta) 
+        {
+        $mensaje = "La contraseña actual es incorrecta.";
+        $tipo = "danger";
+    }
 }
 ?>
 <!DOCTYPE html>
@@ -14,41 +71,27 @@ if (!isset($_SESSION["usuario"])) {
     <link rel="stylesheet" href="../assets/css/custom.css">
 </head>
 <body class="bg-gradient-success">
-    <nav class="navbar navbar-expand-lg bg-black border-bottom border-secondary mb-4">
-        <div class="container">
-            <a class="navbar-brand text-white fw-bold" href="../index.php">Ejercicios IAW</a>
-            <div class="navbar-nav me-auto">
-                <a class="nav-link nav-link-glow nav-link-primary" href="calculadora_basica.php">1. Calculadora</a>
-                <a class="nav-link nav-link-glow nav-link-warning" href="calculadora_cientifica.php">2. Científica</a>
-                <a class="nav-link nav-link-glow nav-link-info" href="mayoria_edad.php">3. Edad</a>
-                <a class="nav-link nav-link-glow nav-link-orange" href="numeros.php">4. Números</a>
-                <a class="nav-link nav-link-glow nav-link-success" href="cambio_password.php">5. Contraseña</a>
-            </div>
-            <?php include("../PHP/includes/hearder.php"); ?>
-        </div>
-    </nav>
+    <?php include __DIR__ . '/../PHP/includes/header.php'; ?>
 
     <div class="container mt-4">
-        <h1>Cambio de Contraseña</h1>
-        <?php
-        if (isset($_GET['mensaje']))
-        {
-            $tipo = ($_GET['tipo'] == 'error') ? 'danger' : 'success';
-            echo "<div class='alert alert-$tipo'>" . htmlspecialchars($_GET['mensaje']) . "</div>";
-        }
-        ?>
-        <div class="card bg-black border-success card-glow card-enter mt-4" style="max-width: 500px;">
+        <h1 class="text-center mb-4">5. Cambio de Contraseña</h1>
+        
+        <?php if ($mensaje != ""): ?>
+            <div class="alert alert-<?= $tipo ?> shadow-sm text-center"><?= $mensaje ?></div>
+        <?php endif; ?>
+
+        <div class="card bg-black border-success card-glow card-glow-border-success mt-4 mx-auto" style="max-width: 500px;">
             <div class="card-body">
-                <form action="../PHP/ej5_password.php" method="POST">
+                <form method="POST" action="">
                     <div class="mb-3">
-                        <label class="form-label">Nombre de Usuario:</label>
-                        <input type="text" name="usuario" class="form-control" required>
+                        <label class="form-label">Contraseña Actual:</label>
+                        <input type="password" name="actual" class="form-control" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Contraseña:</label>
+                        <label class="form-label">Nueva Contraseña:</label>
                         <input type="password" name="nueva" class="form-control" required>
                     </div>
-                    <button type="submit" class="btn btn-outline-light btn-anim btn-hover-success w-100">Entrar</button>
+                    <button type="submit" class="btn btn-outline-light w-100 btn-anim btn-hover-success">Cambiar Contraseña</button>
                 </form>
             </div>
         </div>

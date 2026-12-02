@@ -1,32 +1,50 @@
 <?php
 session_start();
-require_once __DIR__ . "/../PHP/includes/logger.php";
+require_once __DIR__ . '/../PHP/includes/logger.php';
+
+// SI TIENE SESION INICIADA LO ENVIAMOS AL INDEX
+if (isset($_SESSION['usuario'])) 
+    {
+    header('Location: ../index.php');
+    exit();
+}
 
 $error = "";
+if ($_SERVER['REQUEST_METHOD'] === 'POST') 
+    {
+    $usuario = trim($_POST['usuario']);
+    $password = trim($_POST['password']);
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $usuario = trim($_POST["usuario"]);
-    $password = trim($_POST["password"]);
+    if (empty($usuario) || empty($password)) 
+        {
+        $error = "Por favor, rellena todos los campos.";
+    } 
+    else {
+        // LEEMOS EL ARCHIVO DE USUARIOS
+        $rutaUsuarios = __DIR__ . '/../usuarios.txt';
+        $usuarios = file($rutaUsuarios, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        $loginCorrecto = false;
 
-    $lineas = file(__DIR__ . "/../usuarios.txt");
-
-    $correcto = false;
-
-    foreach ($lineas as $linea) {
-        if (trim($linea) == $usuario . ":" . $password) {
-            $correcto = true;
+        foreach ($usuarios as $linea) 
+            {
+            list($userFile, $passFile) = explode(':', $linea);
+            if ($userFile === $usuario && $passFile === $password) 
+                {
+                $loginCorrecto = true;
+                break;
+            }
         }
-    }
 
-    if ($correcto) {
-        $_SESSION["usuario"] = $usuario;
-        unset($_SESSION["invitado_mayor_edad"]);
-        registrar_log_txt("Inicio de sesión correcto", $usuario);
-        header("Location: ../index.php");
-        exit();
-    } else {
-        registrar_log_txt("Intento de inicio de sesión fallido", $usuario !== "" ? $usuario : "desconocido");
-        $error = "Usuario o contraseña incorrectos";
+        if ($loginCorrecto) {
+            $_SESSION['usuario'] = $usuario;
+            registrar_log_txt("Inicio de sesión correcto", $usuario);
+            header('Location: ../index.php');
+            exit();
+        } 
+        else {
+            $error = "Usuario o contraseña incorrectos.";
+            registrar_log_txt("Intento de inicio de sesión fallido", $usuario);
+        }
     }
 }
 ?>
@@ -39,26 +57,28 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <link rel="stylesheet" href="../assets/css/custom.css">
 </head>
 <body class="bg-dark d-flex justify-content-center align-items-center" style="height: 100vh;">
-    <div class="card bg-black border-secondary card-glow card-enter p-4 shadow" style="width: 350px;">
-        <h2 class="text-center mb-4">Iniciar sesión</h2>
-        <?php if ($error !== ""): ?>
-            <div class="alert alert-danger py-2"><?php echo htmlspecialchars($error); ?></div>
-        <?php endif; ?>
-        <form action="login.php" method="POST">
-            <div class="mb-3">
-                <label class="form-label">Usuario:</label>
-                <input type="text" name="usuario" class="form-control" required>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Contraseña:</label>
-                <input type="password" name="password" class="form-control" required>
-            </div>
-            <button type="submit" class="btn btn-primary btn-anim w-100">Entrar</button>
-        </form>
+    <div class="card bg-black border-secondary card-glow" style="width: 350px;">
+        <div class="card-body p-4">
+            <h3 class="text-center mb-4">Iniciar Sesión</h3>
+            
+            <?php if ($error != ""): ?>
+                <div class="alert alert-danger py-2"><?= htmlspecialchars($error) ?></div>
+            <?php endif; ?>
 
-        <hr class="my-3 border-secondary">
-
-        <a href="mayoria_edad.php" class="btn btn-outline-light btn-anim btn-hover-info w-100">Continuar como invitado</a>
+            <form action="" method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Usuario:</label>
+                    <input type="text" name="usuario" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Contraseña:</label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 btn-anim">Entrar</button>
+            </form>
+            <hr class="border-secondary">
+            <a href="../index.php" class="btn btn-outline-light w-100 btn-anim">Volver al inicio</a>
+        </div>
     </div>
 </body>
 </html>

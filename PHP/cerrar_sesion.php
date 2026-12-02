@@ -1,10 +1,10 @@
 <?php
 session_start();
 
-// eliminamos las variables
+// ELIMINAMOS LAS VARIABLES DE SESION
 $_SESSION = array();
 
-// si hay cookie de sesión, la borramos del navegador
+// SI EXISTE COOKIE DE SESION LA ELIMINAMOS DEL NAVEGADOR
 if (ini_get("session.use_cookies")) 
     {
     $params = session_get_cookie_params();
@@ -15,7 +15,7 @@ if (ini_get("session.use_cookies"))
     }
 session_destroy();
 
-// redirigimos al index
+// REDIRIGIMOS AL INDEX
 header("Location: ../index.html");
 exit;
 ?>

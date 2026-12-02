@@ -1,12 +1,16 @@
 <?php
 session_start();
 
-if (!isset($_SESSION['usuario']) || $_SESSION['usuario'] !== 'admin') {
-    if (isset($_SESSION['usuario']) && $_SESSION['usuario'] === 'juan') {
+if (!isset($_SESSION['usuario']) || $_SESSION['usuario'] !== 'admin') 
+    {
+    if (isset($_SESSION['usuario']) && $_SESSION['usuario'] === 'juan') 
+        {
         header("Location: ../pags/mayoria_edad.php");
-    } else {
+        } 
+    else 
+        {
         header("Location: ../pags/login.php");
-    }
+        }
     exit();
 }
 ?>
@@ -42,11 +46,14 @@ if (!isset($_SESSION['usuario']) || $_SESSION['usuario'] !== 'admin') {
                 <pre class="text-success" style="max-height: 500px; overflow-y: auto;">
 <?php
 $rutaLog = __DIR__ . '/logs.txt';
-if (file_exists($rutaLog)) {
+if (file_exists($rutaLog)) 
+    {
     echo htmlspecialchars(file_get_contents($rutaLog));
-} else {
+    } 
+    else 
+    {
     echo "No hay registros todavía en logs.txt. Haz alguna operación en la app.";
-}
+    }
 ?>
                 </pre>
             </div>

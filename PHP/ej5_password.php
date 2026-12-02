@@ -1,29 +1,28 @@
 <?php
 session_start();
 
-// Establecemos la contraseña por defecto la primera vez que logueamos
+// ESTABLECEMOS LA CONTRASEÑA POR DEFECTO LA PRIMERA VEZ QUE INICIAMOS SESION
 if (!isset($_SESSION['password'])) 
     {
-    $_SESSION['password'] = "1234"; // Contraseña inicial
+    $_SESSION['password'] = "1234"; // PASSWORD INICIAL
     }
-// Comprobamos que nos llegan el usuario y la contraseña
+// COMPROBAMOS QUE NOS LLEGAN EL USUARIO Y LA CONTRASEÑA
 if (isset($_POST['usuario']) && isset($_POST['nueva'])) 
     {
     $usuario = $_POST['usuario'];
     $nueva = $_POST['nueva'];
 
-    try 
-        {
-        // Validación contraseña
+    try {
+        // VALIDACION PASSWORD
         if ($nueva !== $_SESSION['password']) 
             {
             throw new Exception("La contraseña es incorrecta.");
             }
 
-        // Si todo está bien, guardamos el usuario en la sesión
+        // SI TODO ESTÁ BIEN, GUARDAMOS EL USUARIO EN LA SESION
         $_SESSION['usuario'] = $usuario;
         
-        // Redirigimos con mensaje de éxito
+        // REDIRIGIMOS CON MENSAJE DE EXITO
         header("Location: ../pags/cambio_password.php?tipo=exito&mensaje=Bienvenido " . urlencode($usuario));
         exit;
         } 

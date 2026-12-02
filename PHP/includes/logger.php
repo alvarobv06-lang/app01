@@ -12,7 +12,7 @@ function registrar_log_txt(string $evento, ?string $usuario = null): void
 
     $linea = sprintf("[%s] [IP: %s] [Usuario: %s] %s", $fecha, $ip, $actor, $evento) . PHP_EOL;
 
-    // Archivo .txt de logs en líneas dentro de la carpeta PHP
+    // ARCHIVO .TXT DE LOGS EN LINEAS DENTRO DEL DIRECTORIO PHP
     $rutaTxt = __DIR__ . "/../logs.txt";
     file_put_contents($rutaTxt, $linea, FILE_APPEND | LOCK_EX);
 }
