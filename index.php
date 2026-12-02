@@ -6,7 +6,7 @@ if (session_status() === PHP_SESSION_NONE)
 
 $estaLogueado = isset($_SESSION['usuario']);
 $invitadoVerificado = isset($_SESSION['invitado_mayor_edad']);
-$esAdmin = $estaLogueado && ($_SESSION['usuario'] === 'admin' || $_SESSION['usuario'] === 'juan');
+$esAdmin = $estaLogueado && ($_SESSION['usuario'] === 'admin');
 ?>
 <!DOCTYPE html>
 <html lang="es" data-bs-theme="dark">

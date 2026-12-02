@@ -2,12 +2,12 @@
 session_start();
 require_once __DIR__ . '/../PHP/includes/logger.php';
 
-// SI TIENE SESION INICIADA LO ENVIAMOS AL INDEX
+// SI YA ESTA LOGUEADO, LO MANDAMOS AL INDEX
 if (isset($_SESSION['usuario'])) 
     {
     header('Location: ../index.php');
     exit();
-}
+    }
 
 $error = "";
 if ($_SERVER['REQUEST_METHOD'] === 'POST') 
@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
         $error = "Por favor, rellena todos los campos.";
     } 
     else {
-        // LEEMOS EL ARCHIVO DE USUARIOS
+        // LEEMOS EL ARCHIVO DE USUARIOS PARA VERIFICAR CREDENCIALES
         $rutaUsuarios = __DIR__ . '/../usuarios.txt';
         $usuarios = file($rutaUsuarios, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
         $loginCorrecto = false;
@@ -35,7 +35,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
             }
         }
 
-        if ($loginCorrecto) {
+        if ($loginCorrecto) 
+            {
             $_SESSION['usuario'] = $usuario;
             registrar_log_txt("Inicio de sesión correcto", $usuario);
             header('Location: ../index.php');
@@ -74,10 +75,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
                     <label class="form-label">Contraseña:</label>
                     <input type="password" name="password" class="form-control" required>
                 </div>
-                <button type="submit" class="btn btn-primary w-100 btn-anim">Entrar</button>
+                <button type="submit" class="btn btn-primary w-100 btn-anim mb-3">Entrar</button>
             </form>
+            
+            <a href="../index.php" class="btn btn-outline-secondary w-100 btn-anim mb-3">Continuar como invitado</a>
+            
             <hr class="border-secondary">
-            <a href="../index.php" class="btn btn-outline-light w-100 btn-anim">Volver al inicio</a>
+            
+            <a href="../index.php" class="btn btn-link text-light w-100 text-decoration-none">Volver al inicio</a>
         </div>
     </div>
 </body>

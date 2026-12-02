@@ -29,3 +29,14 @@
 [2026-11-21 11:09:49] [IP: 127.0.0.1] [Usuario: juan] Cierre de sesión
 [2026-11-21 11:10:05] [IP: 127.0.0.1] [Usuario: admin] Inicio de sesión correcto
 [2026-11-21 11:10:29] [IP: 127.0.0.1] [Usuario: admin] Cierre de sesión
+[2026-12-02 20:22:16] [IP: 127.0.0.1] [Usuario: Admin] Intento de inicio de sesión fallido
+[2026-12-02 20:22:23] [IP: 127.0.0.1] [Usuario: admin] Inicio de sesión correcto
+[2026-12-02 20:22:37] [IP: 127.0.0.1] [Usuario: admin] Cierre de sesión
+[2026-12-02 20:22:44] [IP: 127.0.0.1] [Usuario: juan] Inicio de sesión correcto
+[2026-12-02 20:24:56] [IP: 127.0.0.1] [Usuario: juan] Cierre de sesión
+[2026-12-02 20:25:09] [IP: 127.0.0.1] [Usuario: admin] Inicio de sesión correcto
+[2026-12-02 20:25:14] [IP: 127.0.0.1] [Usuario: admin] Cierre de sesión
+[2026-12-02 20:25:20] [IP: 127.0.0.1] [Usuario: juan] Inicio de sesión correcto
+[2026-12-02 20:25:24] [IP: 127.0.0.1] [Usuario: juan] Cierre de sesión
+[2026-12-02 20:28:13] [IP: 127.0.0.1] [Usuario: admin] Inicio de sesión correcto
+[2026-12-02 20:31:55] [IP: 127.0.0.1] [Usuario: admin] Cierre de sesión
