@@ -1,8 +1,8 @@
 <?php
 session_start();
-require_once __DIR__ . '/../PHP/includes/logger.php';
+require_once __DIR__ . '/../PHP/includes/db.php';
 
-// SI YA ESTA LOGUEADO, LO MANDAMOS AL INDEX
+// SI EXISTE SESION, REDIRECCIONAMOS AL INDEX
 if (isset($_SESSION['usuario'])) 
     {
     header('Location: ../index.php');
@@ -18,36 +18,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
     if (empty($usuario) || empty($password)) 
         {
         $error = "Por favor, rellena todos los campos.";
-    } 
+        } 
     else {
-        // LEEMOS EL ARCHIVO DE USUARIOS PARA VERIFICAR CREDENCIALES
-        $rutaUsuarios = __DIR__ . '/../usuarios.txt';
-        $usuarios = file($rutaUsuarios, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-        $loginCorrecto = false;
+        try {
+            // BUSCAMOS LA TABLA 'usuarios'
+            $stmt = $pdo->prepare("SELECT * FROM usuarios WHERE LOWER(nombre) = LOWER(:nombre)");
+            $stmt->execute(['nombre' => $usuario]);
+            $userDB = $stmt->fetch();
 
-        foreach ($usuarios as $linea) 
-            {
-            list($userFile, $passFile) = explode(':', $linea);
-            if ($userFile === $usuario && $passFile === $password) 
+            if ($userDB && password_verify($password, $userDB['password'])) 
                 {
-                $loginCorrecto = true;
-                break;
+                $_SESSION['usuario'] = $userDB['nombre'];
+                $_SESSION['rol'] = $userDB['rol'];
+                
+                header('Location: ../index.php');
+                exit();
+                } 
+            else 
+                {
+                $error = "Usuario o contraseña incorrectos.";
+                }
+            } 
+        catch (PDOException $e) 
+            {
+            $error = "Error del servidor.";
             }
         }
-
-        if ($loginCorrecto) 
-            {
-            $_SESSION['usuario'] = $usuario;
-            registrar_log_txt("Inicio de sesión correcto", $usuario);
-            header('Location: ../index.php');
-            exit();
-        } 
-        else {
-            $error = "Usuario o contraseña incorrectos.";
-            registrar_log_txt("Intento de inicio de sesión fallido", $usuario);
-        }
     }
-}
 ?>
 <!DOCTYPE html>
 <html lang="es" data-bs-theme="dark">
@@ -79,9 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
             </form>
             
             <a href="../index.php" class="btn btn-outline-secondary w-100 btn-anim mb-3">Continuar como invitado</a>
-            
             <hr class="border-secondary">
-            
             <a href="../index.php" class="btn btn-link text-light w-100 text-decoration-none">Volver al inicio</a>
         </div>
     </div>

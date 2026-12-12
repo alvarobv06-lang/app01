@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['edad']))
     if ($resultado['exito'] && $resultado['mayor']) {
         $_SESSION['invitado_mayor_edad'] = true;
     }
-}
+    }
 ?>
 <!DOCTYPE html>
 <html lang="es" data-bs-theme="dark">

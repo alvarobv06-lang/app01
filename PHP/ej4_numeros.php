@@ -8,8 +8,7 @@ function procesarNumeros($limite)
     $descendente = "";
     for ($i = $limite; $i >= 1; $i--) { $descendente .= $i . " "; }
 
-    return 
-    [
+    return [
         'asc' => $ascendente,
         'desc' => $descendente
     ];

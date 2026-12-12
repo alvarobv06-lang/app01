@@ -7,7 +7,7 @@ if (!isset($_SESSION['usuario']))
     {
     header('Location: ../pags/login.php');
     exit();
-}
+    }
 
 $mensaje = "";
 $tipo = "";
@@ -41,11 +41,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
             else {
                 $nuevasLineas[] = $linea; // DEJAMOS LA LINEA IGUAL
             }
-        } 
+            } 
         else {
             $nuevasLineas[] = $linea; // GUARDAMOS LOS DEMAS USUAIRIOS IGUAL
+            }
         }
-    }
 
     if ($cambioExitoso) 
         {
@@ -54,13 +54,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
         $mensaje = "Contraseña actualizada correctamente.";
         $tipo = "success";
         registrar_log_txt("Cambio de contraseña exitoso", $_SESSION['usuario']);
-    } 
-    elseif (!$passActualCorrecta) 
-        {
-        $mensaje = "La contraseña actual es incorrecta.";
-        $tipo = "danger";
+        } 
+        elseif (!$passActualCorrecta) 
+            {
+            $mensaje = "La contraseña actual es incorrecta.";
+            $tipo = "danger";
+            }
     }
-}
 ?>
 <!DOCTYPE html>
 <html lang="es" data-bs-theme="dark">
